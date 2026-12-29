@@ -78,7 +78,7 @@ export function App() {
   const problem = failed && (
     <div role="alert" className="notice stack" style={{ position: 'fixed', inset: '16px 16px auto', zIndex: 1 }}>
       <p className="error">
-        Mutuals couldn’t save or load your data. Private browsing or a full disk can cause this.
+        IG Followers Tracker couldn’t save or load your data. Private browsing or a full disk can cause this.
       </p>
       <div>
         <Button variant="secondary" onClick={() => location.reload()}>

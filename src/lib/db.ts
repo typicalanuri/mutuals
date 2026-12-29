@@ -10,6 +10,7 @@ interface Schema extends DBSchema {
 let connection: Promise<IDBPDatabase<Schema>> | null = null;
 
 function open() {
+  // The app was first called Mutuals. Renaming this would orphan everyone's saved history.
   connection ??= openDB<Schema>('mutuals', 1, {
     upgrade(db) {
       db.createObjectStore('imports', { keyPath: 'id', autoIncrement: true });

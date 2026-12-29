@@ -1,4 +1,6 @@
-# Mutuals
+# IG Followers Tracker
+
+(First released as Mutuals, which is why the repository, web address and database still use that name.)
 
 A mobile-first web app that shows who unfollowed you on Instagram and helps you unfollow them back, one profile at a time.
 
@@ -30,9 +32,9 @@ Every push to `main` is tested and published to <https://typicalanuri.github.io/
 ## Use it
 
 1. In Instagram's [Accounts Center](https://accountscenter.instagram.com/info_and_permissions/), choose **Export your information**, then **Create export**. Export to your device, with only **Followers and following**, date range **All time**, format **JSON**.
-2. Give Mutuals the ZIP, or `following.json` together with every `followers_1.json`, `followers_2.json` and so on.
+2. Give IG Followers Tracker the ZIP, or `following.json` together with every `followers_1.json`, `followers_2.json` and so on.
 3. Check your username and the export date.
-4. Repeat with a new export later. Mutuals compares the two to find who left.
+4. Repeat with a new export later. IG Followers Tracker compares the two to find who left.
 
 **Keep your export files.** Browsers can clear saved data. Safari can do so after about a week without a visit; adding the site to your Home Screen makes that less likely. Adding the files again, in any order, rebuilds the history. Keep choices and unfollow progress are not in the files, so those would be lost.
 
@@ -54,4 +56,4 @@ Every push to `main` is tested and published to <https://typicalanuri.github.io/
 - `src/screens/`, `src/ui/`: the interface
 - `tests/`: unit tests, using made-up exports
 
-Mutuals is independent and not affiliated with Instagram or Meta.
+IG Followers Tracker is independent and not affiliated with Instagram or Meta.

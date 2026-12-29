@@ -9,7 +9,7 @@ export type Day = string;
 
 export interface NewImport {
   exportDate: Day;
-  /** When it was added to Mutuals (ms). */
+  /** When it was added to IG Followers Tracker (ms). */
   importedAt: number;
   followers: Person[];
   following: Person[];

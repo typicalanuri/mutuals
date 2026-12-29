@@ -66,7 +66,7 @@ export function ConfirmScreen({
 
   return (
     <main className="screen">
-      <div className="wordmark">Mutuals</div>
+      <div className="wordmark">IG Followers Tracker</div>
       <ScreenTitle>Lists found. Is this you?</ScreenTitle>
       <form className="stack-sm grow" onSubmit={submit} noValidate>
         <div className="card stack center">

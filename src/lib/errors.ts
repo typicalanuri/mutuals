@@ -14,14 +14,14 @@ export type ImportErrorCode =
 const MESSAGES: Record<ImportErrorCode, (detail: string) => string> = {
   'no-files': () => 'Choose the ZIP from Instagram, or the JSON files inside it.',
   html: () =>
-    'This export is in HTML format, which Mutuals can’t read. Request a new export and set the format to JSON.',
+    'This export is in HTML format, which IG Followers Tracker can’t read. Request a new export and set the format to JSON.',
   'bad-zip': () =>
     'This ZIP can’t be opened. The download may be incomplete, so try downloading it again.',
   'zip-too-big': () =>
     'This ZIP is too large to read here. Unzip it and choose the followers and following JSON files, or request an export with only “Followers and following”.',
   'bad-json': (file) => `${file} isn’t valid JSON. Try downloading the export again.`,
   'unknown-format': (file) =>
-    `Mutuals couldn’t find any usernames in ${file}. Instagram may have changed its export format.`,
+    `IG Followers Tracker couldn’t find any usernames in ${file}. Instagram may have changed its export format.`,
   'missing-both': () =>
     'No followers or following files were found. Request an export that includes “Followers and following”, in JSON format.',
   'missing-followers': () =>

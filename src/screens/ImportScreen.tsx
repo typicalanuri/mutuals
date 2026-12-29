@@ -41,7 +41,7 @@ export function ImportScreen({
   return (
     <main className="screen">
       <div className="row between">
-        <div className="wordmark">Mutuals</div>
+        <div className="wordmark">IG Followers Tracker</div>
         {returning && (
           <Button variant="ghost" onClick={onBack}>
             Back
@@ -52,8 +52,8 @@ export function ImportScreen({
         <ScreenTitle>{returning ? 'Add a new export' : 'See who stopped following you'}</ScreenTitle>
         <p className="lead">
           {returning
-            ? 'Mutuals compares it with your earlier exports to find who left.'
-            : 'Mutuals reads the export Instagram gives you. It never asks for your password, and your data stays in this browser.'}
+            ? 'IG Followers Tracker compares it with your earlier exports to find who left.'
+            : 'IG Followers Tracker reads the export Instagram gives you. It never asks for your password, and your data stays in this browser.'}
         </p>
       </div>
 
@@ -130,7 +130,7 @@ export function ImportScreen({
       </section>
 
       <p className="small fine-print push">
-        Mutuals is independent and not affiliated with Instagram or Meta.
+        IG Followers Tracker is independent and not affiliated with Instagram or Meta.
       </p>
     </main>
   );

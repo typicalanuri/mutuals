@@ -1,6 +1,6 @@
 {
-  "name": "Mutuals",
-  "short_name": "Mutuals",
+  "name": "IG Followers Tracker",
+  "short_name": "IG Followers",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

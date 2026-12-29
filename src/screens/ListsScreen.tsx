@@ -200,7 +200,7 @@ export function ListsScreen({
             <>
               <div className="notice stack">
                 <p>
-                  <b>There’s nothing to compare yet.</b> Add another export in a few weeks and Mutuals will
+                  <b>There’s nothing to compare yet.</b> Add another export in a few weeks and IG Followers Tracker will
                   show who left since {overview.latest && formatDay(overview.latest.exportDate)}.
                 </p>
                 <div>
@@ -307,7 +307,7 @@ export function ListsScreen({
           onClose={() => setConfirming(false)}
         >
           <p>
-            Mutuals can’t unfollow for you. It opens one profile at a time, and you tap Unfollow on Instagram.
+            IG Followers Tracker can’t unfollow for you. It opens one profile at a time, and you tap Unfollow on Instagram.
           </p>
           <p>To follow a private account again, you’ll need to send a new request.</p>
           {targets.length > 50 && (

@@ -25,7 +25,7 @@ export function SettingsScreen({
   return (
     <main className="screen">
       <div className="row between">
-        <div className="wordmark">Mutuals</div>
+        <div className="wordmark">IG Followers Tracker</div>
         <Button variant="ghost" onClick={onBack}>
           Back
         </Button>
@@ -76,7 +76,7 @@ export function SettingsScreen({
         </Button>
       </section>
 
-      <p className="small fine-print push">Mutuals is independent and not affiliated with Instagram or Meta.</p>
+      <p className="small fine-print push">IG Followers Tracker is independent and not affiliated with Instagram or Meta.</p>
 
       {asking && (
         <Dialog
