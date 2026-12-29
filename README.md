@@ -23,6 +23,8 @@ Open the address it prints. To try it on a phone on the same Wi-Fi, run `npm run
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
+Every push to `main` is tested and published to <https://typicalanuri.github.io/mutuals/> by GitHub Actions (repository **Settings > Pages**, source **GitHub Actions**).
+
 `dist/` is a plain static site, so any static host can serve it, from any folder. Your browser keeps a separate history for each address, so pick one address and stay with it.
 
 ## Use it

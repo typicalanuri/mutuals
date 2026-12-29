@@ -2,8 +2,12 @@
   "name": "Mutuals",
   "short_name": "Mutuals",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF8F6",
   "theme_color": "#FAF8F6",
-  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
