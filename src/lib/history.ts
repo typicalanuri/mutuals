@@ -1,3 +1,4 @@
+import { isPartial } from './coverage';
 import { toDay } from './dates';
 import type { AppData, Day, Decision, ImportRecord, NewImport, Person } from './types';
 
@@ -61,8 +62,12 @@ export function findDepartures(imports: ImportRecord[]): Departure[] {
 }
 
 export interface Overview {
-  /** Newest export, or null before the first import. */
+  /** Newest export with a whole followers list, or the newest of any kind if there is none. */
   latest: ImportRecord | null;
+  /** The followers list is cut off, so nothing can be said about who doesn't follow back. */
+  partial: boolean;
+  /** How many exports can be compared. */
+  comparable: number;
   followers: string[];
   /** Accounts still followed: the latest export, minus people marked Done since. */
   following: string[];
@@ -87,7 +92,10 @@ function stillUnfollowed(d: Decision, latest: ImportRecord, inExport: ReadonlySe
 }
 
 export function buildOverview(data: Pick<AppData, 'imports' | 'decisions'>): Overview {
-  const latest = sortImports(data.imports).at(-1) ?? null;
+  // An export with older followers missing would make them all look gone, so it is never compared.
+  const whole = data.imports.filter((i) => !isPartial(i));
+  const partial = whole.length === 0 && data.imports.length > 0;
+  const latest = sortImports(partial ? data.imports : whole).at(-1) ?? null;
   const inExport = names(latest?.following ?? []);
   const unfollowed = new Set(
     latest
@@ -99,7 +107,7 @@ export function buildOverview(data: Pick<AppData, 'imports' | 'decisions'>): Ove
   const isFollower = new Set(followers);
   const isFollowing = new Set(following);
 
-  const departures = findDepartures(data.imports);
+  const departures = findDepartures(whole);
   const keptAt = new Map(
     data.decisions.filter((d) => d.kind === 'kept').map((d) => [d.username, d.at]),
   );
@@ -112,6 +120,8 @@ export function buildOverview(data: Pick<AppData, 'imports' | 'decisions'>): Ove
 
   return {
     latest,
+    partial,
+    comparable: whole.length,
     followers,
     following,
     isFollower,
@@ -119,7 +129,7 @@ export function buildOverview(data: Pick<AppData, 'imports' | 'decisions'>): Ove
     departures,
     kept,
     unfollowed,
-    notFollowingBack: following.filter((u) => !isFollower.has(u)),
+    notFollowingBack: partial ? [] : following.filter((u) => !isFollower.has(u)),
     toUnfollow: departures
       .map((d) => d.username)
       .filter((u) => isFollowing.has(u) && !kept.has(u)),
@@ -132,7 +142,7 @@ export function buildOverview(data: Pick<AppData, 'imports' | 'decisions'>): Ove
  */
 export function looksIncomplete(imports: ImportRecord[], next: NewImport): boolean {
   const before = sortImports(imports)
-    .filter((i) => i.exportDate <= next.exportDate)
+    .filter((i) => i.exportDate <= next.exportDate && !isPartial(i))
     .at(-1);
   if (!before) return false;
   const lost = compareImports(before, next).length;

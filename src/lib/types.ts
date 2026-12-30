@@ -13,6 +13,8 @@ export interface NewImport {
   importedAt: number;
   followers: Person[];
   following: Person[];
+  /** Set when the user says the followers list is whole although it looks cut off. */
+  complete?: true;
 }
 
 export interface ImportRecord extends NewImport {

@@ -31,7 +31,7 @@ Every push to `main` is tested and published to <https://typicalanuri.github.io/
 
 ## Use it
 
-1. In Instagram's [Accounts Center](https://accountscenter.instagram.com/info_and_permissions/), choose **Export your information**, then **Create export**. Export to your device, with only **Followers and following**, date range **All time**, format **JSON**.
+1. In Instagram's [Accounts Center](https://accountscenter.instagram.com/info_and_permissions/), choose **Export your information**, then **Create export**. Export to your device, with only **Followers and following**, date range **All time**, format **JSON**. Instagram's default range, Last year, leaves out older followers.
 2. Give IG Followers Tracker the ZIP, or `following.json` together with every `followers_1.json`, `followers_2.json` and so on.
 3. Check your username and the export date.
 4. Repeat with a new export later. IG Followers Tracker compares the two to find who left.
@@ -45,7 +45,8 @@ Every push to `main` is tested and published to <https://typicalanuri.github.io/
 - A renamed or deleted account can look like an unfollow. If a new follower has exactly the same follow time as someone who vanished, the app says they may have changed their name. That is a guess.
 - **Done** records your word that you unfollowed someone. If an export from a later day still lists them, they come back.
 - **Keep** lasts until that person follows you again and leaves again.
-- The app warns you when a large share of followers is missing, which usually means the export wasn't "All time".
+- If many of the people you follow were followed long before the first follower in the file, the followers list was cut off by the date range. The app says so, and doesn't use that export to decide who left or who doesn't follow back.
+- The app also warns you when a large share of followers is missing, which usually means the export wasn't "All time".
 
 ## Code
 

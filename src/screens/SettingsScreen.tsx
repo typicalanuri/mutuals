@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isPartial } from '../lib/coverage';
 import { formatDay } from '../lib/dates';
 import { compareImports, sortImports } from '../lib/history';
 import type { ImportRecord } from '../lib/types';
@@ -38,15 +39,21 @@ export function SettingsScreen({
         </h2>
         <ul className="people">
           {sorted
-            .map((record, i) => ({ record, before: sorted[i - 1] }))
+            .map((record, i) => ({
+              record,
+              partial: isPartial(record),
+              before: sorted.slice(0, i).findLast((r) => !isPartial(r)),
+            }))
             .reverse()
-            .map(({ record, before }) => (
+            .map(({ record, partial, before }) => (
               <li key={record.id} className="person">
                 <div className="person-text">
                   <div className="person-name">{formatDay(record.exportDate)}</div>
                   <div className="person-note">
                     {countOf(record.followers.length, 'follower')}
-                    {before &&
+                    {partial && `. Not compared: older followers are missing`}
+                    {!partial &&
+                      before &&
                       `, ${compareImports(before, record).length.toLocaleString('en-US')} left and ${compareImports(record, before).length.toLocaleString('en-US')} joined`}
                   </div>
                 </div>

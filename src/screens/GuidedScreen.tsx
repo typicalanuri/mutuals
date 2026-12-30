@@ -26,7 +26,9 @@ export function GuidedScreen({
     ? `Left ${formatWindow(departure.from, departure.to)}`
     : overview.isFollower.has(name)
       ? 'Follows you'
-      : 'Doesn’t follow you back';
+      : overview.partial
+        ? 'Not in this followers list'
+        : 'Doesn’t follow you back';
 
   return (
     <main className="screen">

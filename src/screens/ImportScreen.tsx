@@ -80,7 +80,8 @@ export function ImportScreen({
             Under what to include, select only <b>Followers and following</b>.
           </li>
           <li>
-            Set the date range to <b>All time</b>.
+            Change the date range from Last year to <b>All time</b>. Otherwise your older followers are left
+            out.
           </li>
           <li>
             Set the format to <b>JSON</b>.

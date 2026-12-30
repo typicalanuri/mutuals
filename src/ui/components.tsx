@@ -1,3 +1,5 @@
+import { formatDay } from '../lib/dates';
+import type { Day } from '../lib/types';
 import {
   useEffect,
   useLayoutEffect,
@@ -60,6 +62,25 @@ export function Check() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+/** Explains a followers list that was cut off by the export's date range, and how to fix it. */
+export function PartialNotice({ start, children }: { start: Day | null; children?: ReactNode }) {
+  return (
+    <div className="notice stack">
+      <p>
+        <b>
+          {start
+            ? `This export only has followers since ${formatDay(start)}.`
+            : 'This export has no followers in it.'}
+        </b>{' '}
+        Instagram leaves out older ones unless you choose “All time”, so people who follow you would look like
+        they don’t.
+      </p>
+      <p>Request a new export and change the date range from “Last year” to “All time”.</p>
+      {children}
+    </div>
   );
 }
 

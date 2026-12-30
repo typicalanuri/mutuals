@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { followersStart, isPartial } from '../lib/coverage';
 import { formatDay, isDay, toDay } from '../lib/dates';
 import { looksIncomplete, sortImports } from '../lib/history';
 import { normalizeUsername, type ParsedExport } from '../lib/parse';
 import type { ImportRecord, NewImport } from '../lib/types';
-import { Avatar, Button, countOf, ScreenTitle } from '../ui/components';
+import { Avatar, Button, countOf, PartialNotice, ScreenTitle } from '../ui/components';
 
 export function ConfirmScreen({
   parsed,
@@ -31,7 +32,9 @@ export function ConfirmScreen({
     followers: parsed.followers,
     following: parsed.following,
   };
-  const latest = sortImports(imports).at(-1);
+  const partial = isPartial(record);
+  const start = followersStart(record);
+  const latest = sortImports(imports.filter((i) => !isPartial(i))).at(-1);
 
   const warnings: string[] = [];
   if (savedUsername && username && username !== savedUsername) {
@@ -39,7 +42,7 @@ export function ConfirmScreen({
       `Your saved history is for @${savedUsername}. Only continue if you renamed that account. For a different account, delete your data in Settings first.`,
     );
   }
-  if (goodDay && looksIncomplete(imports, record)) {
+  if (goodDay && !partial && looksIncomplete(imports, record)) {
     warnings.push(
       'A lot of your followers are missing from this file. Check that the export was set to “All time” and is for the right account.',
     );
@@ -60,14 +63,15 @@ export function ConfirmScreen({
       ...(goodDay ? {} : { day: 'Enter the day you requested the export. It can’t be in the future.' }),
     };
     setErrors(next);
-    if (username && goodDay) onConfirm(username, record);
+    if (username && goodDay) onConfirm(username, partial ? { ...record, complete: true } : record);
     else document.getElementById(next.name ? 'username' : 'export-date')?.focus();
   };
 
   return (
     <main className="screen">
       <div className="wordmark">IG Followers Tracker</div>
-      <ScreenTitle>Lists found. Is this you?</ScreenTitle>
+      <ScreenTitle>{partial ? 'Some followers are missing' : 'Lists found. Is this you?'}</ScreenTitle>
+      {partial && <PartialNotice start={start} />}
       <form className="stack-sm grow" onSubmit={submit} noValidate>
         <div className="card stack center">
           <Avatar name={username ?? '?'} big />
@@ -130,12 +134,25 @@ export function ConfirmScreen({
         </div>
 
         <div className="stack push">
-          <Button full type="submit">
-            Yes, show my lists
-          </Button>
-          <Button full variant="secondary" onClick={onChooseAnother}>
-            Choose another file
-          </Button>
+          {partial ? (
+            <>
+              <Button full onClick={onChooseAnother}>
+                Choose another file
+              </Button>
+              <Button full variant="secondary" type="submit">
+                This is my full list
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button full type="submit">
+                Yes, show my lists
+              </Button>
+              <Button full variant="secondary" onClick={onChooseAnother}>
+                Choose another file
+              </Button>
+            </>
+          )}
         </div>
       </form>
     </main>

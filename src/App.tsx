@@ -111,7 +111,9 @@ export function App() {
         onConfirm={async (name, record) => {
           const saved = await save(async () => {
             await db.addImport(name, record);
-            await refreshSession();
+            // A round picked from a cut-off list may include people who do follow back.
+            if (overview.partial) await db.saveProgress({ session: null });
+            else await refreshSession();
           });
           if (!saved) return;
           // Asks the browser not to clear the history when space runs low.
@@ -181,7 +183,6 @@ export function App() {
       <ListsScreen
         username={username}
         overview={overview}
-        importCount={imports.length}
         session={session}
         tab={tab}
         onTab={setTab}

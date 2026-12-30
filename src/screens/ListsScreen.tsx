@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { followersStart } from '../lib/coverage';
 import { formatDay, formatWindow } from '../lib/dates';
 import type { Overview } from '../lib/history';
 import { doneCount, isFinished } from '../lib/session';
 import type { Session } from '../lib/types';
-import { Avatar, Button, Check, countOf, Dialog, Progress, ScreenTitle, Tabs } from '../ui/components';
+import { Avatar, Button, Check, countOf, Dialog, PartialNotice, Progress, ScreenTitle, Tabs } from '../ui/components';
 
 export type Tab = 'followers' | 'following' | 'unfollowed';
 
@@ -19,7 +20,6 @@ interface Row {
 export function ListsScreen({
   username,
   overview,
-  importCount,
   session,
   tab,
   onTab,
@@ -33,7 +33,6 @@ export function ListsScreen({
 }: {
   username: string;
   overview: Overview;
-  importCount: number;
   session: Session | null;
   tab: Tab;
   onTab: (tab: Tab) => void;
@@ -51,8 +50,8 @@ export function ListsScreen({
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [confirming, setConfirming] = useState(false);
 
-  const { followers, following, isFollower, isFollowing, departures, kept, unfollowed } = overview;
-  const firstImport = importCount < 2;
+  const { followers, following, isFollower, isFollowing, departures, kept, unfollowed, partial } = overview;
+  const firstImport = overview.comparable < 2;
   const windows = useMemo(
     () => new Map(departures.map((d) => [d.username, formatWindow(d.from, d.to)])),
     [departures],
@@ -80,7 +79,9 @@ export function ListsScreen({
       ? 'Follows you back'
       : windows.has(name)
         ? `Unfollowed you ${windows.get(name)}`
-        : 'Doesn’t follow you back',
+        : partial
+          ? 'Not in this followers list'
+          : 'Doesn’t follow you back',
     bold: windows.has(name),
     action: pickButton(name),
   });
@@ -94,7 +95,8 @@ export function ListsScreen({
       note: isFollowing.has(name) ? 'You follow each other' : 'You don’t follow them',
     }));
   } else if (picking) {
-    const names = tab === 'unfollowed' || onlyNotBack ? overview.notFollowingBack : following;
+    const names = tab === 'unfollowed' || (onlyNotBack && !partial)
+        ? overview.notFollowingBack : following;
     rows = names.map(followingRow);
   } else {
     rows = departures.map((d) => {
@@ -178,7 +180,16 @@ export function ListsScreen({
         </p>
         {/* Focusable so that the keyboard can scroll lists without buttons. */}
         <div className="scroll" tabIndex={tab === 'followers' ? 0 : undefined} aria-label="Accounts" role="group">
-          {tab === 'following' && (
+          {partial && overview.latest && (
+            <PartialNotice start={followersStart(overview.latest)}>
+              <div>
+                <Button variant="secondary" onClick={onImport}>
+                  Add the full export
+                </Button>
+              </div>
+            </PartialNotice>
+          )}
+          {tab === 'following' && !partial && (
             <div className="filters" role="group" aria-label="Filter">
               {[false, true].map((only) => (
                 <button
@@ -196,7 +207,7 @@ export function ListsScreen({
               ))}
             </div>
           )}
-          {tab === 'unfollowed' && firstImport && (
+          {tab === 'unfollowed' && firstImport && !partial && (
             <>
               <div className="notice stack">
                 <p>
@@ -239,7 +250,7 @@ export function ListsScreen({
               Show more ({(matches.length - limit).toLocaleString('en-US')} left)
             </Button>
           )}
-          {matches.length === 0 && (
+          {matches.length === 0 && !(partial && tab === 'unfollowed') && (
             <p className="empty">
               {search
                 ? 'No accounts match that search.'
