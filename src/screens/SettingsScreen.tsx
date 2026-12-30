@@ -3,7 +3,7 @@ import { isPartial } from '../lib/coverage';
 import { formatDay } from '../lib/dates';
 import { compareImports, sortImports } from '../lib/history';
 import type { ImportRecord } from '../lib/types';
-import { Button, countOf, Dialog, ScreenTitle } from '../ui/components';
+import { Button, countOf, DeleteAllDialog, Dialog, ScreenTitle } from '../ui/components';
 
 export function SettingsScreen({
   username,
@@ -85,26 +85,21 @@ export function SettingsScreen({
 
       <p className="small fine-print push">IG Followers Tracker is independent and not affiliated with Instagram or Meta.</p>
 
-      {asking && (
-        <Dialog
-          title={asking === 'all' ? 'Delete all your data?' : `Remove the ${formatDay(asking.exportDate)} export?`}
-          onClose={() => setAsking(null)}
-        >
-          <p>
-            {asking === 'all'
-              ? 'This deletes your exports, history, Keep choices and progress from this browser. It can’t be undone.'
-              : 'People who left will be worked out again from the exports that remain.'}
-          </p>
+      {asking === 'all' && (
+        <DeleteAllDialog title="Delete all your data?" onDelete={onDeleteAll} onClose={() => setAsking(null)} />
+      )}
+      {asking && asking !== 'all' && (
+        <Dialog title={`Remove the ${formatDay(asking.exportDate)} export?`} onClose={() => setAsking(null)}>
+          <p>People who left will be worked out again from the exports that remain.</p>
           <div className="stack">
             <Button
               full
               onClick={() => {
                 setAsking(null);
-                if (asking === 'all') onDeleteAll();
-                else onRemoveImport(asking.id);
+                onRemoveImport(asking.id);
               }}
             >
-              {asking === 'all' ? 'Delete everything' : 'Remove export'}
+              Remove export
             </Button>
             <Button full variant="secondary" onClick={() => setAsking(null)}>
               Cancel

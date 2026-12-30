@@ -124,6 +124,38 @@ export function Dialog({
   );
 }
 
+export function DeleteAllDialog({
+  title,
+  onDelete,
+  onClose,
+}: {
+  title: string;
+  onDelete: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <Dialog title={title} onClose={onClose}>
+      <p>
+        This deletes your exports, history, Keep choices and progress from this browser. It can’t be undone.
+      </p>
+      <div className="stack">
+        <Button
+          full
+          onClick={() => {
+            onClose();
+            onDelete();
+          }}
+        >
+          Delete everything
+        </Button>
+        <Button full variant="secondary" onClick={onClose}>
+          Cancel
+        </Button>
+      </div>
+    </Dialog>
+  );
+}
+
 export interface TabItem<T extends string> {
   id: T;
   label: string;

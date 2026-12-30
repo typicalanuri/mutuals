@@ -34,7 +34,7 @@ Every push to `main` is tested and published to <https://typicalanuri.github.io/
 1. In Instagram's [Accounts Center](https://accountscenter.instagram.com/info_and_permissions/), choose **Export your information**, then **Create export**. Export to your device, with only **Followers and following**, date range **All time**, format **JSON**. Instagram's default range, Last year, leaves out older followers.
 2. Give IG Followers Tracker the ZIP, or `following.json` together with every `followers_1.json`, `followers_2.json` and so on.
 3. Check your username and the export date.
-4. Repeat with a new export later. IG Followers Tracker compares the two to find who left.
+4. Repeat with a new export later, using **New file** at the top of your lists. Your history is kept unless you choose **Start over**. IG Followers Tracker compares the two to find who left.
 
 **Keep your export files.** Browsers can clear saved data. Safari can do so after about a week without a visit; adding the site to your Home Screen makes that less likely. Adding the files again, in any order, rebuilds the history. Keep choices and unfollow progress are not in the files, so those would be lost.
 

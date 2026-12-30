@@ -97,6 +97,10 @@ export function App() {
     await db.saveProgress({ session: isFinished(session) ? null : session });
   };
 
+  const deleteAll = async () => {
+    if (await save(db.deleteEverything)) go('import', true);
+  };
+
   const { session, imports, username } = data;
   const hasImports = imports.length > 0;
   let screen;
@@ -127,7 +131,9 @@ export function App() {
   } else if (!hasImports || route === 'import' || route === 'confirm') {
     screen = (
       <ImportScreen
+        key={hasImports ? 'returning' : 'first'}
         returning={hasImports}
+        onDeleteAll={deleteAll}
         onBack={() => go('lists', true)}
         onParsed={(result) => {
           setParsed(result);
@@ -148,9 +154,7 @@ export function App() {
             await refreshSession();
           })
         }
-        onDeleteAll={async () => {
-          if (await save(db.deleteEverything)) go('import', true);
-        }}
+        onDeleteAll={deleteAll}
       />
     );
   } else if (route === 'unfollow' && session && !isFinished(session)) {

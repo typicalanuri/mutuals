@@ -207,6 +207,7 @@ h1:focus, h2:focus { outline: none; }
   gap: var(--space-xs);
 }
 .lists-head h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head-actions { flex: none; display: flex; }
 .tabs {
   margin: 0 var(--space-md);
   display: grid;

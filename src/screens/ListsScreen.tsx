@@ -145,9 +145,14 @@ export function ListsScreen({
     <main className="lists">
       <header className="lists-head">
         <ScreenTitle className="subtitle">@{username}</ScreenTitle>
-        <Button variant="ghost" onClick={onSettings}>
-          Settings
-        </Button>
+        <div className="head-actions">
+          <Button variant="secondary" onClick={onImport}>
+            New file
+          </Button>
+          <Button variant="ghost" onClick={onSettings}>
+            Settings
+          </Button>
+        </div>
       </header>
       <Tabs
         current={tab}
